@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
 def local_path(root, relative):
@@ -227,10 +228,12 @@ def render_plan(plan, root, output, width=1280, height=720, fps=30, frames=None)
             temp.unlink()
 
 
-def render_scene(project, scene, output, width, height, fps, frames):
+def render_scene(project, scene, output, width, height, fps, frames, *, source_hashes=None):
     path = local_path(project.dir, scene['motion_plan'])
     plan = json.loads(path.read_text(encoding='utf-8'))
-    expected = {'script_sha256': sha(project.script), 'voice_sha256': sha(project.voice),
+    if source_hashes is None:
+        source_hashes = {'script_sha256': sha(project.script), 'voice_sha256': sha(project.voice)}
+    expected = {'script_sha256': source_hashes['script_sha256'], 'voice_sha256': source_hashes['voice_sha256'],
                 'scene_sha256': scene_hash(scene)}
     if plan.get('sources') != expected or plan.get('scene_id') != scene['id']:
         raise ValueError('Motion plan has missing/stale script, voice or scene provenance.')

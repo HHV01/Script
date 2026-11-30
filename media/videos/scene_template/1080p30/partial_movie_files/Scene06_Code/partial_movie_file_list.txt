@@ -1,0 +1,9 @@
+# This file records the segment order used by Manim.
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/26e71d6ddd11f9ea38dd477f6680a684ec60daaaa5789de826ac1e4c2db47d1d.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/373107496828f753329a61d5852e71e6b06bfe8fe924e46bba2bef9f5bbf6ed9.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/a0e6575c5d081749688e948613494246de91ce55bc53ed965aad8299dd95e1d5.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/706f382d38107ba8a27665097522e45411b05438c61c69c6591f8e83e85d2489.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/f8b0a0ab106f686f6d2e3ca7024e88c32e58b105da1ac60e09232eaeff46ac09.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/4e106526d2b94fecd865d0c5582290c43081c03a34877366a934ed944e30b6de.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/f8473a04cc56513bdd9d363c12e7f4c32a11ebc32d0a42e4435b9b6439a65a7d.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene06_Code/4f7509aae6fa6039dd7c76a44d0e79d2472ce513bc1277da513aafe716f89a30.mp4'

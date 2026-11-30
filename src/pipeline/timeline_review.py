@@ -148,7 +148,9 @@ def inspect(project):
             blockers.append('Scenes do not cover the complete script.')
         if abs(previous_end - duration) > frame:
             blockers.append('Scene duration differs from voice by more than one frame.')
-        manifest_path = base / 'storyboard-timing.json'
+        manifest_path = scenes_path.parent / 'storyboard-timing.json'
+        if not manifest_path.exists():
+            manifest_path = base / 'storyboard-timing.json'
         if not manifest_path.exists():
             blockers.append('Missing storyboard-timing.json; no verified semantic cue plan.')
         else:

@@ -8,17 +8,39 @@ from .flow_playwright import FlowBrowser, is_flow_url
 
 def run(project, action='check', timeout=60, scene=1, force=False):
     need(1 <= timeout <= 3600, 'Timeout phải từ1 đến3600giây.')
-    need(project.settings['flow'].get('backend') == 'playwright',
-         'Helper này dùng flow.backend: playwright; không cần extension/CDP.')
+    backend = project.settings['flow'].get('backend', 'extension')
+    need(backend in ('playwright', 'extension'),
+         f'Backend {backend} không được hỗ trợ; dùng playwright hoặc extension.')
     if action == 'generate-one':
-        from .script_review import require_approval
-        from .s3_scenes import validate_source
         from .s5_generate import run as generate
-        require_approval(project)
-        validate_source(project)
+        if getattr(project, 'cfg', {}).get('workspace_type') != 'editorial_workspace':
+            from .script_review import require_approval
+            from .s3_scenes import validate_source
+            require_approval(project)
+            validate_source(project)
         project.settings['flow'].setdefault('playwright', {})['readiness_timeout'] = timeout
-        generate(project, force=force, scene_ids=[scene])
-        print('[flow] Đã xử lý một cảnh; không chạy dựng hoặc uploader.')
+        if isinstance(scene, str) and '-' in scene:
+            start, end = scene.split('-', 1)
+            scene_ids = list(range(int(start), int(end) + 1))
+        elif isinstance(scene, str) and ',' in scene:
+            scene_ids = [int(x.strip()) for x in scene.split(',') if x.strip()]
+        else:
+            scene_ids = [int(scene)]
+        generate(project, force=force, scene_ids=scene_ids)
+        print(f'[flow] Đã xử lý {len(scene_ids)} cảnh; không chạy dựng hoặc uploader.')
+        return
+    if backend == 'extension':
+        if action == 'open':
+            print('[flow] Backend đang dùng Chrome Extension:')
+            print('[flow] 1. Mở Chrome thường, vào chrome://extensions bật Developer mode và nạp flow_extension/.')
+            print('[flow] 2. Mở tab Google Flow và chọn đúng project.')
+            print('[flow] 3. Chạy `python run.py flow <project> --action check` để kiểm tra kết nối.')
+            return
+        from .s5_generate import connect, flow_info
+        b = connect(project, check=False)
+        info = flow_info(b)
+        need(info.get('promptBox'), 'Chưa thấy ô nhập prompt trong tab Flow; chưa sẵn sàng tạo ảnh.')
+        print(f"[flow] Đã thấy ô prompt qua extension (URL: {info.get('url')}, {info.get('tiles', 0)} ảnh). Chưa gửi prompt hoặc tạo ảnh.")
         return
     browser = FlowBrowser(project)
     try:

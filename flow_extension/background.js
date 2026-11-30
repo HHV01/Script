@@ -5,7 +5,7 @@ const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 const authHeaders = () => (typeof BRIDGE_TOKEN === 'string' && BRIDGE_TOKEN ? { 'X-Bridge-Token': BRIDGE_TOKEN } : {});
 
 async function flowTab() {
-  const tabs = await chrome.tabs.query({ url: ['https://labs.google/*', 'https://flow.google/*'] });
+  const tabs = await chrome.tabs.query({ url: ['https://labs.google/*', 'https://flow.google/*', 'https://flow.google.com/*'] });
   if (!tabs.length) throw new Error('Không có tab Google Flow đang mở');
   return tabs.find(t => t.active) || tabs[0];
 }
@@ -33,6 +33,7 @@ async function handle(c) {
     case 'ping': case 'list_tiles': return toTab(tab, { cmd: c.cmd });
     case 'submit': return toTab(tab, { cmd: 'submit', data: c.data, timeoutMs: 180000 });
     case 'download': return download(tab, c.data);
+    case 'eval': return toTab(tab, { cmd: 'eval', data: c.data });
     default: throw new Error('lệnh không hỗ trợ: ' + c.cmd);
   }
 }

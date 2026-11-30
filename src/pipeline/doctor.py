@@ -31,7 +31,7 @@ def inspect(project_name=None):
         import yaml
         cfg = yaml.safe_load((ROOT/'config/settings.yaml').read_text(encoding='utf-8')) or {}
         if project_name:
-            if not re.fullmatch(r'[\w-]{1,64}', project_name) or project_name.startswith('_'):
+            if not re.fullmatch(r'[\w -]{1,64}', project_name) or project_name.startswith('_'):
                 raise ValueError('Tên dự án không hợp lệ')
             path = ROOT/'projects'/project_name
             if path.is_symlink() or path.resolve().parent != (ROOT/'projects').resolve():
@@ -48,9 +48,15 @@ def inspect(project_name=None):
             add('flow.project_url', 'pass' if url and is_flow_url(url) else 'warn',
                 'Đã đặt URL Flow hợp lệ' if url and is_flow_url(url) else 'Chưa có URL project Flow hợp lệ',
                 f'python run.py flow {project_name} --action open')
-            for name in ('script.txt','scenes.json','prompts.txt'):
-                add('project.'+name, 'pass' if (path/name).is_file() else 'warn',
-                    'Có tệp' if (path/name).is_file() else 'Chưa có tệp; không tự tạo lại các bước trước')
+            artifacts = {
+                'script.txt': path/'kich-ban'/'script.txt',
+                'scenes.json': path/'kich-ban'/'scenes-plan.json',
+                'prompts.txt': path/'hinh'/'prompt-copy-paste-full.txt',
+            }
+            for name, nested in artifacts.items():
+                found = nested.is_file() or (path/name).is_file()
+                add('project.'+name, 'pass' if found else 'warn',
+                    'Có tệp' if found else 'Chưa có tệp; không tự tạo lại các bước trước')
         from .flow_playwright import FlowBrowser
         from types import SimpleNamespace
         browser = FlowBrowser(SimpleNamespace(settings=cfg))

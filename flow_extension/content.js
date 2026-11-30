@@ -8,9 +8,13 @@ function tileKey(img) {
 }
 function tileMap() {
   const m = new Map();
-  const gallery = document.querySelectorAll('img[data-media-id]');
-  (gallery.length ? gallery : document.querySelectorAll(SEL.tileImg)).forEach(img => {
-    if (img.naturalWidth >= 200 || !img.complete) m.set(tileKey(img), img);   // bỏ icon/avatar nhỏ
+  const selector = 'img[data-media-id], ' + SEL.tileImg;
+  document.querySelectorAll(selector).forEach(img => {
+    const w = img.naturalWidth || img.width || 0;
+    const h = img.naturalHeight || img.height || 0;
+    if ((w >= 200 && h >= 120) || !img.complete) {
+      m.set(tileKey(img), img);
+    }
   });
   return m;
 }
@@ -118,18 +122,38 @@ function scrollToNewest(discoverContainers = false) {
 }
 
 function clickElement(el) {
-  // Một số nút Material/Angular không phản ứng với .click() đơn giản khi được gọi từ script.
-  // Gửi đủ chuỗi sự kiện pointer/mouse để kích hoạt handler.
+  if (!el) return;
   for (const type of ['pointerover', 'pointerenter', 'pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
     const EventCtor = type.startsWith('pointer') ? PointerEvent : MouseEvent;
     el.dispatchEvent(new EventCtor(type, { bubbles: true, cancelable: true, view: window, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse' }));
+  }
+  try { el.click(); } catch {}
+}
+
+function pressEnter(box) {
+  if (!box) return;
+  box.focus();
+  for (const type of ['keydown', 'keypress', 'keyup']) {
+    box.dispatchEvent(new KeyboardEvent(type, {
+      key: 'Enter',
+      code: 'Enter',
+      keyCode: 13,
+      which: 13,
+      charCode: 13,
+      bubbles: true,
+      cancelable: true,
+      composed: true
+    }));
   }
 }
 
 function send(box) {
   const btn = SEL.sendButton(box);
-  if (btn) { clickElement(btn); return; }
-  box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+  if (btn) {
+    clickElement(btn);
+  }
+  // Đồng thời nhấn Enter trên ô nhập như gợi ý
+  pressEnter(box);
 }
 
 async function prepareSubmit({ prompt, native_fill = false }) {
@@ -198,6 +222,14 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
       else if (msg.cmd === 'ensure_image_count') reply({ ok: true, data: await ensureSingleImage() });
       else if (msg.cmd === 'wait_tiles') reply({ ok: true, data: await waitTiles(msg.data, msg.timeoutMs) });
       else if (msg.cmd === 'tile_source') reply({ ok: true, data: await tileSource(msg.data.key) });
+      else if (msg.cmd === 'eval') {
+        try {
+          const fn = new Function('box', 'SEL', msg.data.code);
+          reply({ ok: true, data: await fn(findPromptBox(), SEL) });
+        } catch (err) {
+          reply({ ok: false, error: String(err.message || err) });
+        }
+      }
       else reply({ ok: false, error: 'lệnh không hỗ trợ: ' + msg.cmd });
     } catch (e) { reply({ ok: false, error: String(e.message || e) }); }
   })();

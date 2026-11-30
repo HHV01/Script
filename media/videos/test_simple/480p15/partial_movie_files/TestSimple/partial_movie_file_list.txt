@@ -1,0 +1,3 @@
+# This file records the segment order used by Manim.
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_simple/480p15/partial_movie_files/TestSimple/8c720d54dd03b903dbfb44fe6548a73b64381dc417bf292b1bc798ee21db10b7.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_simple/480p15/partial_movie_files/TestSimple/7c7c05eff575bd59bf790798eaa84a6758f7dc63059ddfe03ea48da71bb5ec3d.mp4'

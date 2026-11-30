@@ -109,7 +109,7 @@ def run(project, force=False):
         missing = [s['id'] for s in scenes if not s.get('motion_plan') and not motion_clip(s)]
         need(not missing, f"Cảnh {missing} chưa có chuyển động từng lớp/clip hành động; không dùng zoom ảnh tĩnh để thay animation.")
     W, H, fps = r["width"], r["height"], r["fps"]
-    duration = audio_duration(project.voice)
+    duration = timing['evidence']['voice_duration_seconds']
     counts = frame_counts(scenes, fps)
     need(counts, "Chưa có cảnh để render")
     # Hold the last image through the entire narration, including a fractional final frame.
@@ -125,7 +125,7 @@ def run(project, force=False):
         if s.get('motion_plan'):
             # Bind/validate every time, before the legacy existence-only cache.
             from .layer_motion import render_scene
-            render_scene(project, s, out, W, H, fps, frames)
+            render_scene(project, s, out, W, H, fps, frames, source_hashes=timing['evidence']['hashes'])
             print(f"[render] chuyển động từng lớp cảnh {s['id']}/{len(scenes)}")
             continue
         if out.exists() and not force:

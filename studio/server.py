@@ -199,6 +199,13 @@ class Studio:
             self.process = None
             self.save()
 
+    @staticmethod
+    def terminate_windows(process):
+        result = subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if result.returncode and process.poll() is None:
+            process.kill()
+
     def stop(self):
         with self.lock:
             if not self.process or self.process.poll() is not None:
@@ -206,7 +213,7 @@ class Studio:
             self.state.update(status='stopping', cancel_requested=True)
             process = self.process
             if os.name == 'nt':
-                subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.terminate_windows(process)
             else:
                 try:
                     os.killpg(process.pid, signal.SIGTERM)
@@ -219,7 +226,7 @@ class Studio:
             except subprocess.TimeoutExpired:
                 try:
                     if os.name == 'nt':
-                        subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        self.terminate_windows(process)
                     else:
                         os.killpg(process.pid, signal.SIGKILL)
                 except ProcessLookupError:

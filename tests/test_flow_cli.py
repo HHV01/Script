@@ -47,6 +47,23 @@ class FlowHelpers(unittest.TestCase):
                 flow_cli.run(project, action='generate-one')
             generate.assert_not_called()
 
+    def test_extension_backend_open_prints_instructions(self):
+        project = SimpleNamespace(settings={'flow': {'backend': 'extension'}})
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            flow_cli.run(project, action='open')
+        self.assertIn('Chrome Extension', buf.getvalue())
+
+    def test_extension_backend_check_calls_ping(self):
+        project = SimpleNamespace(settings={'flow': {'backend': 'extension'}})
+        mock_bridge = Mock()
+        with patch('pipeline.s5_generate.connect', return_value=mock_bridge), \
+             patch('pipeline.s5_generate.flow_info', return_value={'promptBox': True, 'url': 'https://labs.google/flow', 'tiles': 3}):
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                flow_cli.run(project, action='check')
+            self.assertIn('Đã thấy ô prompt qua extension', buf.getvalue())
+
     def test_offline_doctor_does_not_disclose_env_or_claim_login(self):
         with patch.dict('os.environ', {'GROQ_API_KEY':'never-print-this'}), patch('pipeline.flow_playwright.FlowBrowser._executable', return_value=sys.executable):
             result = doctor.inspect()

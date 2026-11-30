@@ -27,6 +27,7 @@ class SceneHandoff(unittest.TestCase):
         p.voice.write_bytes(b'fake voice bytes')
         p.words.write_text(json.dumps([{'w': w, 'start': i*.5, 'end': (i+1)*.5} for i,w in enumerate('Câu đầu. Câu sau.'.split())]), encoding='utf-8')
         p.save_scenes = lambda scenes: p.scenes_file.write_text(json.dumps(scenes), encoding='utf-8')
+        p.artifact_path = lambda folder, name: p.dir/name
         return p
 
     def test_renderer_refuses_missing_handoff_before_touching_media(self):

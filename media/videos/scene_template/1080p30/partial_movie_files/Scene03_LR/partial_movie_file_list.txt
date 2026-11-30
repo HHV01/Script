@@ -1,0 +1,5 @@
+# This file records the segment order used by Manim.
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene03_LR/c899c742b2de05b8136bd39c3dfeac6af88a65b19dce8c11513ce9bb36593f92.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene03_LR/4b91768adca2a71d670cb2eead422a2776771db4153b8ebabbef026143ee250c.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene03_LR/ef10de63041ac36ca0a57b90ed1fcd31d897675fc8660b1ae26cc844ed8d92a1.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene03_LR/77552964ded31f3aa652711fbbb45b8ac2799fbc865a2d74de76895a74820aaa.mp4'

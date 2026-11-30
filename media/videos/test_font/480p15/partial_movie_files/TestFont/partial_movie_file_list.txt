@@ -1,0 +1,5 @@
+# This file records the segment order used by Manim.
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_font/480p15/partial_movie_files/TestFont/8f93bca19d447bdf6ae4dbafe82ecfbe625fd409f9a513d113c06f6dfd89ec7b.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_font/480p15/partial_movie_files/TestFont/71e39dad7935fa54e69235abc27a21847d577fc2bfd975aa0923d5f226562c8f.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_font/480p15/partial_movie_files/TestFont/908bad1b5d6eeee0ff2dd46e1dead6df58a577965cc4541e2d3d5a2649a0d869.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/test_font/480p15/partial_movie_files/TestFont/05eb7381b1857dab1d693eec2fbd224a5aec881df616e9831855a80b8fd0f61c.mp4'

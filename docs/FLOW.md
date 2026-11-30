@@ -1,6 +1,8 @@
-# Google Flow: một cách mở và tạo ảnh
+# Google Flow: thao tác tự động khi được yêu cầu
 
-Luồng mặc định: **Playwright mở browser có profile riêng `.flow-profile`**. Không cần extension hay cổng CDP. Browser có thể dùng Chrome đã cài, nhưng dữ liệu đăng nhập vẫn thuộc profile riêng, khác cửa sổ Chrome cá nhân.
+Mặc định hiện hành là [bàn giao cả bộ prompt và nhận ảnh để sắp xếp](FLOW-BATCH-HANDOFF.md). Phần dưới chỉ hướng dẫn khi assistant được yêu cầu tự thao tác Flow.
+
+Luồng tự động: **Playwright mở browser có profile riêng `.flow-profile`**. Không cần extension hay cổng CDP. Browser có thể dùng Chrome đã cài, nhưng dữ liệu đăng nhập vẫn thuộc profile riêng, khác cửa sổ Chrome cá nhân.
 
 Các ví dụ chạy từ gốc repo, dùng Python của môi trường đã cài theo README. Thay `memory-long-01` bằng tên project muốn thao tác; không thử tạo lại ảnh của project đã xong chỉ để kiểm tra kết nối.
 

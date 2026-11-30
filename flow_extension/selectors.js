@@ -17,22 +17,49 @@ const SEL = {
   // Exact section heading observed in Flow; fail closed on unknown/ambiguous UI.
   imageDefaultsHeading: /^(Chế độ mặc định của tính năng tạo hình ảnh|Image generation defaults|Default image generation settings)$/i,
 
-  // Nút gửi: hàm trả về button (hoặc null). Mặc định: nút nằm ngay sau nút chọn model (Banana/Nano),
-  // nếu không thấy thì gửi bằng phím Enter.
+  // Nút gửi: định vị chính xác nút tròn màu trắng có mũi tên đen ở góc dưới cùng bên phải
   sendButton(box) {
-    const btns = [...document.querySelectorAll('button, div[role="button"]')].filter(b => b.offsetParent !== null);
-    const labelled = btns.find(b => {
-      const refs = (b.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => document.getElementById(id)?.textContent || '').join(' ');
-      const label = [b.getAttribute('aria-label'), b.title, refs, b.textContent].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-      return /bat dau tao|start creating|generate|arrow_forward/i.test(label) && !b.disabled;
+    const allButtons = [...document.querySelectorAll('button, div[role="button"], [role="button"]')].filter(b => {
+      if (!b || b.disabled || b.offsetParent === null) return false;
+      const r = b.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+
+    // 1. Tìm các nút ở góc dưới bên phải (nơi chứa thanh công cụ prompt)
+    const bottomButtons = allButtons.filter(b => {
+      const r = b.getBoundingClientRect();
+      return r.bottom >= window.innerHeight - 160 && r.right >= window.innerWidth * 0.4;
+    }).sort((a, b) => {
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      // Ưu tiên nút ở góc dưới cùng bên phải nhất
+      return (rb.bottom + rb.right) - (ra.bottom + ra.right);
+    });
+
+    // Nút tròn màu trắng có mũi tên ở góc phải dưới cùng
+    for (const b of bottomButtons) {
+      const style = window.getComputedStyle(b);
+      const isRound = style.borderRadius === '50%' || parseInt(style.borderRadius) >= 14;
+      const isWhite = style.backgroundColor.includes('255, 255, 255') || style.backgroundColor === 'white';
+      if (isRound || isWhite || b.querySelector('svg, path')) {
+        return b;
+      }
+    }
+    if (bottomButtons.length > 0) return bottomButtons[0];
+
+    // 2. Fallback tìm theo label hoặc text
+    const labelled = allButtons.find(b => {
+      const text = [
+        b.getAttribute('aria-label'),
+        b.getAttribute('title'),
+        b.textContent,
+        ...[...b.querySelectorAll('svg, mat-icon, span, i')].map(s => s.getAttribute('aria-label') || s.textContent || s.getAttribute('data-icon'))
+      ].filter(Boolean).join(' ').toLowerCase();
+
+      return /tạo|bat dau tao|start creating|generate|create|gửi|send|arrow_forward|east|arrow|submit/i.test(text);
     });
     if (labelled) return labelled;
-    const model = btns.find(b => /banana|nano/i.test(b.innerText || ''));
-    if (model) {
-      const sibs = [...(model.parentElement?.querySelectorAll('button') || [])];
-      const i = sibs.indexOf(model);
-      if (i >= 0 && sibs[i + 1]) return sibs[i + 1];
-    }
+
     return null;
   },
 

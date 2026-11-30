@@ -84,7 +84,7 @@ def review_research(project, force=False, now=None):
     niche = ' '.join(str(project.cfg.get('niche', project.cfg.get('topic', 'khoa học cơ thể và hành vi đời thường'))).split())[:180]
     context = {'topic': query, 'niche': niche, 'days': window}
     key_hash = hashlib.sha256(json.dumps(context, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    path = project.dir / 'review_research.json'
+    path = project.artifact_path('kich-ban', 'review_research.json')
     previous = None
     if path.exists():
         try:

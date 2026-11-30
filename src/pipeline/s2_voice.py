@@ -201,7 +201,7 @@ def run(project, force=False):
     if project.voice and project.words.exists() and not force:
         if plan:
             try:
-                previous = json.loads((project.dir / "voice.source.json").read_text(encoding="utf-8"))
+                previous = json.loads((project.artifact_path('video', 'voice.source.json')).read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 previous = None
             need(previous == source, "Giọng đọc cũ không khớp bản duyệt/kế hoạch thu. Chạy --from voice --force để tạo lại các bước sau (voice manual: thay file audio theo bản đã duyệt).")
@@ -212,4 +212,4 @@ def run(project, force=False):
     else:
         need(project.voice, f"Đưa script.txt qua voice AI rồi lưu thành {project.dir}/voice.mp3, sau đó chạy lại.")
         transcribe(project)
-    write_json(project.dir / "voice.source.json", source)
+    write_json(project.artifact_path('video', 'voice.source.json'), source)

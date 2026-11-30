@@ -116,7 +116,7 @@ def source_fingerprint(project):
 def validate_source(project):
     current = source_fingerprint(project)
     try:
-        previous = json.loads((project.dir / "scenes.source.json").read_text(encoding="utf-8"))
+        previous = json.loads(project.artifact_path("kich-ban", "scenes.source.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         previous = None
     need(previous == current,
@@ -141,7 +141,7 @@ def run(project, force=False):
                          project.settings.get("voice", {}).get("provider") == "vieneu" else
                          "supplied_word_timestamps_not_independently_verified")
     project.save_scenes(scenes)
-    (project.dir / "scenes.source.json").write_text(
+    project.artifact_path("kich-ban", "scenes.source.json").write_text(
         json.dumps(source_fingerprint(project), ensure_ascii=False, indent=2), encoding="utf-8")
     durs = [s["end"] - s["start"] for s in scenes]
     print(f"[scenes] {len(scenes)} cảnh, dài {min(durs):.1f}–{max(durs):.1f}s (TB {sum(durs)/len(durs):.1f}s)")

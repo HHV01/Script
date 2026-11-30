@@ -23,10 +23,21 @@
 - Phiếu phải nêu phạm vi kiểm tra, bằng chứng và lỗi còn lại. Không được viết đã duyệt thay người chưa làm. Nếu không có đánh giá độc lập, nói rõ không có.
 - Assistant hiện tại chịu trách nhiệm về quyết định cho tiếp tục và lời báo với chủ repo; không đổ lỗi cho tên vai trò trong pipeline. Khi kiểm duyệt chưa đạt thì trả sửa, không chuyển trách nhiệm chất lượng cho chủ repo.
 
+## Quy trình Flow mặc định — chủ repo chốt 10/11/2026
+
+Mặc định assistant chuẩn bị prompt; chủ repo tạo toàn bộ bộ ảnh trên Flow rồi giao ZIP/thư mục tải về để assistant đối chiếu và sắp xếp. Không yêu cầu chủ repo tự đổi tên từng ảnh, không tự mở worker hoặc gửi tạo ảnh nếu chưa được giao thao tác đó. Xem quy trình chi tiết tại docs/FLOW-BATCH-HANDOFF.md.
+
+- Gom toàn bộ prompt hiện hành trong một file `hinh/prompt-copy-paste-full.txt`, chia block theo ID liên tục `CANH-001`, `CANH-002`…; mỗi block là một prompt cho một ảnh, không gửi cả file thành một prompt duy nhất.
+- Biên tập từng prompt theo đoạn lời/nhịp video; giữ nhất quán nhân vật, bảng màu, bối cảnh và góc nhìn đã chốt. Không giảm số cảnh để tiết kiệm lượt. Khóa timing theo voice đã có; thiếu voice thì ghi timing nháp.
+- Chủ repo có thể tạo hết ảnh trong một đợt, nhưng mỗi lần submit vẫn **x1 luôn luôn**. ID nằm ở nhãn block/hồ sơ; prompt yêu cầu không vẽ số cảnh, watermark hoặc chữ ngoài ý đồ hình.
+- Khi nhận ZIP/thư mục: kiểm ảnh thực tế, đối chiếu nội dung với prompt, lưu bảng gán nguồn/hash/ID và phần chưa chắc. Không suy thứ tự từ tên tải, timestamp, thứ tự ZIP hoặc đủ số lượng.
+- Đầu ra chính là một bộ ảnh `hinh/anh-xep-theo-noi-dung/canh-001.<ext>`…; không ghi đè bộ hiện hành khi chưa đối chiếu xong. Giữ nguồn và hồ sơ chống trùng; không tự xóa ảnh.
+- Ảnh thiếu/trùng/mơ hồ/sai nội dung phải báo đúng ID; không gán bừa hoặc coi đã duyệt. Gom các prompt cần tạo lại vào một file riêng; không bắt tạo lại cả bộ. Chỉ dựng từ bộ hiện hành và timeline đã đối chiếu.
+
 ## Bắt đầu cho AI tiếp quản repo
 
 - Đọc docs/AI-START-HERE.md trước sản xuất. Chạy `python run.py doctor --json` hoặc `python run.py doctor <project> --json` để kiểm môi trường cục bộ; đây không là xác minh đăng nhập.
-- Luồng Flow mặc định: `python run.py flow <project> --action open`, đăng nhập/chọn project trong browser riêng, Enter để lưu URL/đóng helper; sau đó `--action check --timeout 60`; chỉ `--action generate-one --scene N` mới gửi tạo một cảnh và phải qua gate kịch bản/storyboard.
+- Khi được yêu cầu thao tác Flow tự động (không phải mặc định bàn giao prompt): `python run.py flow <project> --action open`, đăng nhập/chọn project trong browser riêng, Enter để lưu URL/đóng helper; sau đó `--action check --timeout 60`; chỉ `--action generate-one --scene N` mới gửi tạo một cảnh và phải qua gate kịch bản/storyboard.
 - Hồ sơ .flow-profile riêng với Chrome thường. Không lấy mật khẩu hoặc lưu tài khoản/mật khẩu vào .env. Không xóa profile/lock để ép chạy; đóng helper/worker cũ trước.
 - Bảo toàn flow-attempts và ảnh đã tải khi tiếp tục; lần submit chưa rõ kết quả phải đối chiếu gallery, không tự --force gây tạo lặp.
 - Quy tắc chủ repo: Google Flow tạo ảnh phải mặc định **x1 luôn luôn**, một ảnh mỗi lượt/cảnh. Trước mỗi submit, chọn và xác nhận x1 trong riêng mục mặc định tạo hình ảnh, lưu cài đặt; không xác nhận được thì dừng trước gửi. Không chọn nhầm hàng x1 của video, không đổi lựa chọn xác nhận trước khi tạo, không giảm số cảnh/ảnh của storyboard để tiết kiệm lượt.

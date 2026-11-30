@@ -65,7 +65,7 @@ class ReviewTests(unittest.TestCase):
             review.run(self.project)
         report=review.read_approval(self.project)
         report['research_expires_at']=(datetime.now(timezone.utc)-timedelta(hours=1)).isoformat()
-        review.write_json(self.dir/'script.review.json',report)
+        review.write_json(self.dir/'kich-ban'/'script.review.json',report)
         with self.assertRaises(SystemExit):
             review.require_approval(self.project)
         self.assertEqual(review.review_summary(self.dir)['status'],'stale')
@@ -77,7 +77,7 @@ class ReviewTests(unittest.TestCase):
             review.run(self.project)
         self.assertEqual(complete.call_count,3)
         self.assertEqual(self.project.script.read_text(encoding='utf-8'),rewritten)
-        self.assertEqual((self.dir/'script.before_review.txt').read_text(encoding='utf-8'),TEXT)
+        self.assertEqual((self.dir/'kich-ban'/'script.before_review.txt').read_text(encoding='utf-8'),TEXT)
         self.assertEqual(len(review.read_approval(self.project)['history']),2)
         self.assertEqual(' '.join(s['text'] for s in review.require_approval(self.project)['segments']).split(),rewritten.split())
 
@@ -118,7 +118,7 @@ class ReviewTests(unittest.TestCase):
             s2_voice.run(self.project)
         plan=review.require_approval(self.project)
         plan['segments'][0]['pause_after']=9
-        review.write_json(self.dir/'recording_plan.json',plan)
+        review.write_json(self.dir/'kich-ban'/'recording_plan.json',plan)
         with self.assertRaises(SystemExit):
             review.require_approval(self.project)
 
@@ -133,7 +133,7 @@ class ReviewTests(unittest.TestCase):
         self.assertAlmostEqual(words[boundary]['start']-words[boundary-1]['end'],.65,delta=.01)
         self.assertAlmostEqual(words[-1]['end'],audio_duration(self.project.voice),delta=.05)
         self.assertEqual(' '.join(w['w'] for w in words).split(),TEXT.split())
-        self.assertTrue((self.dir/'voice.source.json').exists())
+        self.assertTrue((self.dir/'video'/'voice.source.json').exists())
 
     def test_failed_refresh_invalidates_previous_approval(self):
         self.approve()
@@ -171,6 +171,7 @@ class RecentYouTubeTests(unittest.TestCase):
         from urllib.parse import urlparse,parse_qs
         with tempfile.TemporaryDirectory() as directory:
             p=SimpleNamespace(dir=Path(directory),cfg={'topic':'La Mã','niche':'Lịch sử'},settings={'review':{}})
+            p.artifact_path = lambda folder, name: p.dir/name
             now=datetime.now(timezone.utc)
             calls=[]
             views=[100]
@@ -199,6 +200,7 @@ class RecentYouTubeTests(unittest.TestCase):
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{},clear=True),patch.object(youtube,'load_env'):
             p=SimpleNamespace(dir=Path(directory),cfg={'topic':'Lịch sử'},settings={})
+            p.artifact_path = lambda folder, name: p.dir/name
             with self.assertRaises(SystemExit):
                 youtube.review_research(p)
             self.assertFalse((p.dir/'review_research.json').exists())

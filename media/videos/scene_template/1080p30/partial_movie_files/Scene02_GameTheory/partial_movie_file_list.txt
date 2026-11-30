@@ -1,0 +1,13 @@
+# This file records the segment order used by Manim.
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/fd200c7ce5a6245d54c9b23bb54138c10f783008611104fd579ac973299a30ff.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/b445b75c885b00d71a236b29b7ab52d627bc675e34dd3d337406d8890c91f148.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/289ea60111bf77774758681584ec490e7e8c66cd63bd69488d93f4b0a2911c32.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/d84d204c7e808a667674e8130420e11eeeba6aa619933974ef6478ef9f948218.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/400c7da6889909f57db5152623a2660ee1f87937109446b432534af6eb59ea26.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/ea96520e9244275b918f1f68c1522e9614723a1f65a4b31a49c0808b0e903d84.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/3a8c443c16e791fd2c5a4a001a140ca36e5008626c2100e6a8f3f7fe93ebcf88.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/8f50711d2addced5c983f58c47140cda51192882a885554f6e066ed570242a33.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/4085236c4e751ab45c939328ee5730072270fc3d7bfb19a6aeb7d26d0cbbe65a.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/f66402d88ab0ece5994a3fa400fee66c171c0f4b6cb5c96975ae87323f68c789.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/52d328c970a7bf53549eab8b3006d3a2f0700402b703a00759213e1379412b30.mp4'
+file 'file:C:/Users/VNTT/OneDrive - VNTT/Desktop/Script/media/videos/scene_template/1080p30/partial_movie_files/Scene02_GameTheory/2796f1d7692b674d9af772815e1237c6f225ec066f4e31ab758789c1dbd30f73.mp4'

@@ -33,7 +33,7 @@ def _client(provider='opencode'):
     )
 
 
-def complete(model, user, system="", max_tokens=16000):
+def complete(model, user, system="", max_tokens=16000, json_object=False):
     provider = 'groq' if model.startswith('groq/') else 'opencode'
     client = _client(provider)
     if provider == 'groq':
@@ -44,6 +44,10 @@ def complete(model, user, system="", max_tokens=16000):
         messages.append({"role": "system", "content": system})
     messages.append({"role": "user", "content": user})
     options = {}
+    if json_object and provider == 'groq':
+        options['response_format'] = {'type': 'json_object'}
+        if model.startswith('openai/gpt-oss-'):
+            options['reasoning_effort'] = 'low'
     effort = load_yaml(CONFIG / 'settings.yaml').get('llm', {}).get('reasoning_effort')
     if effort and model.startswith('deepseek-'):
         options['reasoning_effort'] = effort

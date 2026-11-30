@@ -66,6 +66,13 @@ class Project:
             self.characters[cid] = load_yaml(p)
 
     # --- đường dẫn các file của project ---
+    def artifact_path(self, folder, name):
+        legacy = self.dir / name
+        if not self._nested:
+            return legacy
+        path = self.dir / folder / name
+        return legacy if legacy.exists() and not path.exists() else path
+
     @property
     def script(self):
         if self._nested:

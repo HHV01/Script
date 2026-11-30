@@ -81,6 +81,22 @@ class LayerMotionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'provenance'):
             motion.render_scene(project, scene, self.root/'out.mp4', 128, 72, 10, 4)
 
+    def test_scene_can_reuse_timeline_hashes_without_rereading_sources(self):
+        scene = {'id': 1, 'text': 'A sentence.', 'start': 0, 'end': .4, 'motion_plan': 'plan.json'}
+        hashes = {'script_sha256': 'script-digest', 'voice_sha256': 'voice-digest'}
+        self.plan.update(scene_id=1, sources={**hashes, 'scene_sha256': motion.scene_hash(scene)})
+        (self.root/'plan.json').write_text(json.dumps(self.plan), encoding='utf-8')
+        project = SimpleNamespace(dir=self.root)
+        output = self.root/'out.mp4'
+        with patch.object(motion, 'sha', side_effect=AssertionError('unexpected file read')), \
+             patch.object(motion, 'render_plan') as render:
+            motion.render_scene(project, scene, output, 128, 72, 10, 4, source_hashes=hashes)
+            render.assert_called_once_with(self.plan, self.root, output, 128, 72, 10, 4)
+            changed_scene = {**scene, 'text': 'A different sentence.'}
+            with self.assertRaisesRegex(ValueError, 'stale'):
+                motion.render_scene(project, changed_scene, output, 128, 72, 10, 4, source_hashes=hashes)
+            self.assertEqual(render.call_count, 1)
+
     def test_invalid_event_and_external_asset_rejected(self):
         self.plan['layers'][0]['keyframes'][1]['at'] = .8
         with self.assertRaises(ValueError):

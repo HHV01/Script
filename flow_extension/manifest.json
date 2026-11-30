@@ -8,13 +8,15 @@
     "http://127.0.0.1:8765/*",
     "https://labs.google/*",
     "https://flow.google/*",
+    "https://flow.google.com/*",
     "https://*.google/*",
+    "https://*.google.com/*",
     "https://*.googleusercontent.com/*",
     "https://*.googleapis.com/*"
   ],
   "background": { "service_worker": "background.js" },
   "content_scripts": [{
-    "matches": ["https://labs.google/*", "https://flow.google/*"],
+    "matches": ["https://labs.google/*", "https://flow.google/*", "https://flow.google.com/*"],
     "js": ["selectors.js", "content.js"],
     "run_at": "document_idle"
   }]

@@ -30,7 +30,7 @@ scenes:
 prompts:
   batch_size: 20
 flow:
-  backend: playwright
+  backend: extension
   playwright:
     use_environment_proxy: true
     headless: false

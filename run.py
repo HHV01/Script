@@ -51,7 +51,7 @@ def main():
     flow.add_argument("project")
     flow.add_argument("--action", choices=['open','check','generate-one'], default='check')
     flow.add_argument("--timeout", type=int, default=60)
-    flow.add_argument("--scene", type=int, default=1)
+    flow.add_argument("--scene", default="1", help="Số cảnh (ví dụ: 1) hoặc khoảng cảnh (ví dụ: 21-40)")
     flow.add_argument("--force", action="store_true", help="Tạo lại có chủ ý sau khi kiểm tra gallery")
     visual = sub.add_parser("research-visuals", help="Lấy mẫu video tham khảo để đối chiếu hình ảnh")
     visual.add_argument("--days", type=int, default=90)
@@ -95,9 +95,9 @@ def main():
     load_env()
     name = getattr(a, 'name', None) or getattr(a, 'project', None)
     if name is not None:
-        if (not re.fullmatch(r'[\w-]{1,64}', name) or name.startswith('_')
+        if (not re.fullmatch(r'[\w -]{1,64}', name) or name.startswith('_')
                 or (PROJECTS/name).is_symlink() or (PROJECTS/name).resolve().parent != PROJECTS.resolve()):
-            raise SystemExit('Tên dự án không hợp lệ; chỉ dùng chữ, số, gạch nối/gạch dưới, không đường dẫn.')
+            raise SystemExit('Tên dự án không hợp lệ; chỉ dùng chữ, số, khoảng trắng, gạch nối/gạch dưới, không đường dẫn.')
     if a.cmd == 'flow':
         from pipeline.flow_cli import run as flow_main
         from pipeline.bridge import BridgeError
@@ -144,7 +144,7 @@ def main():
                 plan = require_approval(project)
                 if plan and n != 'voice':
                     try:
-                        source = json.loads((project.dir/'voice.source.json').read_text(encoding='utf-8'))
+                        source = json.loads((project.artifact_path('video', 'voice.source.json')).read_text(encoding='utf-8'))
                     except (OSError, ValueError):
                         source = None
                     expected = {'script_sha256': digest(project.script.read_text(encoding='utf-8')),
